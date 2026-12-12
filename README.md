@@ -32,7 +32,7 @@ The target lists all binary packages produced by the Ubuntu source package so AB
 
 ## Package CI
 
-[Package CI](https://github.com/getpatched/packaging-poppler/actions/workflows/package-ci.yml) builds the targets pinned in each exact commit pushed to `main`, `getpatched/focal`, `getpatched/debian-bookworm`, `getpatched/debian-trixie`. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
+[Package CI](https://github.com/getpatched/packaging-poppler/actions/workflows/package-ci.yml) runs on pushes to `main`, `getpatched/focal`, `getpatched/debian-bookworm`, and `getpatched/debian-trixie` and builds the targets pinned at the pushed branch tip. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
 
 ## Licensing
 
