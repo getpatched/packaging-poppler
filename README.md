@@ -1,6 +1,6 @@
 # GetPatched Poppler recipe
 
-This public recipe pins freely available Ubuntu and Debian Poppler sources and carries target-specific security backports. It covers a malformed structure-tree use-after-free on Ubuntu Focal (CVE-2025-52885) and a revision 6 password-length overflow on Debian Bookworm and Trixie (CVE-2026-107705). Each source version and architecture is an independent build target. The three targets listed here have passed their hosted development verification; no production package release has been published.
+This public recipe pins freely available Ubuntu and Debian Poppler sources and carries target-specific security backports. It covers a malformed structure-tree use-after-free on Ubuntu Focal (CVE-2025-52885) and a revision 6 password-length overflow on Debian Bookworm and Trixie (CVE-2026-107705). Each source version and architecture is an independent build target. Focal is available through the signed public APT repository. The Debian builds have hosted verification evidence and their publication is disabled.
 
 Package CI tests the target distribution and architecture in Linux containers. The containers share the runner kernel. This recipe has no kernel-specific test matrix. [GetPatched support scope](https://github.com/getpatched/platform/blob/main/docs/project-policies.md#support-scope)
 
@@ -10,9 +10,9 @@ Package CI tests the target distribution and architecture in Linux containers. T
 
 | Target | Distro source | Candidate version | CVE | Status |
 |---|---|---|---|---|
-| Ubuntu Focal amd64 | `0.86.1-0ubuntu1.7` | `0.86.1-0ubuntu1.7+getpatched1` | CVE-2025-52885 | Development-verified; production release pending |
-| Debian Bookworm amd64 | `22.12.0-2+deb12u3` | `22.12.0-2+deb12u3+getpatched1` | CVE-2026-107705 | Development-verified; production release pending |
-| Debian Trixie amd64 | `25.03.0-5+deb13u4` | `25.03.0-5+deb13u4+getpatched1` | CVE-2026-107705 | Development-verified; production release pending |
+| Ubuntu Focal amd64 | `0.86.1-0ubuntu1.7` | `0.86.1-0ubuntu1.7+getpatched1` | CVE-2025-52885 | [Public, signed APT install and source retrieval verified](https://github.com/getpatched/platform/actions/runs/48946265689) |
+| Debian Bookworm amd64 | `22.12.0-2+deb12u3` | `22.12.0-2+deb12u3+getpatched1` | CVE-2026-107705 | Development-verified; Debian publication disabled |
+| Debian Trixie amd64 | `25.03.0-5+deb13u4` | `25.03.0-5+deb13u4+getpatched1` | CVE-2026-107705 | Development-verified; Debian publication disabled |
 
 For CVE-2025-52885, Debian Bullseye, Bookworm, and Trixie are excluded because their public packages are fixed; applicability is evaluated separately for each CVE. Ubuntu's Focal ESM source is not used. The Focal source descriptor and both archives are pinned by SHA-256 in `targets/ubuntu/focal-amd64.json`; hashes were checked against the signed Ubuntu source index. The uploader signature on the `.dsc` has not been separately verified.
 
@@ -46,7 +46,7 @@ The regression probe uses Poppler's exported `PDFDoc` API to open a small encryp
 
 ## Package CI
 
-[Package CI](https://github.com/getpatched/packaging-poppler/actions/workflows/package-ci.yml) runs on pushes to `main`, `getpatched/focal`, `getpatched/debian-bookworm`, and `getpatched/debian-trixie` and builds the targets pinned at the pushed branch tip. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
+[Package CI](https://github.com/getpatched/packaging-poppler/actions/workflows/package-ci.yml) runs on pushes to `main`, `getpatched/focal`, `getpatched/debian-bookworm`, and `getpatched/debian-trixie` and builds the targets pinned at the pushed branch tip. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow. Use the [public APT guide](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) for Focal installation and source retrieval.
 
 ## Licensing
 
