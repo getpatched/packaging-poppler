@@ -2,6 +2,10 @@
 
 This public recipe pins freely available Ubuntu and Debian Poppler sources and carries target-specific security backports. It covers a malformed structure-tree use-after-free on Ubuntu Focal (CVE-2025-52885) and a revision 6 password-length overflow on Debian Bookworm and Trixie (CVE-2026-107705). Each source version and architecture is an independent build target. The three targets listed here have passed their hosted development verification; no production package release has been published.
 
+Package CI tests the target distribution and architecture in Linux containers. The containers share the runner kernel. This recipe has no kernel-specific test matrix. [GetPatched support scope](https://github.com/getpatched/platform/blob/main/docs/project-policies.md#support-scope)
+
+[Package manifest](package-manifest.json) · [Patch metadata](patches/metadata.json)
+
 ## Target
 
 | Target | Distro source | Candidate version | CVE | Status |
