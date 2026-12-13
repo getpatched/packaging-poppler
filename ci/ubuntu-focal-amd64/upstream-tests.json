@@ -13,7 +13,8 @@
         "check_qt5_object",
         "check_qt5_utf_conversion"
       ],
-      "timeoutSeconds": 600
+      "timeoutSeconds": 600,
+      "setup": true
     },
     {
       "name": "check_qt5_dateConversion",
