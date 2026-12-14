@@ -1,6 +1,0 @@
-{
-  "operation": "release",
-  "version": "25.03.0-5+deb13u4+getpatched1",
-  "commit": "d8f758d90cc4359c961eb1d515b09991d80f64ec",
-  "run": "https://github.com/getpatched/packaging-poppler/actions/runs/49102785164/attempts/1"
-}
